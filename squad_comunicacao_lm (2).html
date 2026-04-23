@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Squad Comunicação LM</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ml-yellow:#FFE600;--ml-blue:#3483FA;--ml-blue-dark:#2968C8;--ml-green:#00A650;
+  --ml-dark:#333333;--ml-light:#F5F5F5;--ml-bg:#EBEBEB;--ml-card:#FFFFFF;
+  --ml-border:#E0E0E0;--ml-muted:#666666;--ml-blue-light:#EBF3FF;
+  --ml-yellow-light:#FFFBE6;--ml-green-light:#E6F7EE;--ml-text:#333333;
+}
+body{font-family:'Nunito',system-ui,sans-serif;background:#EBEBEB;color:var(--ml-text);min-height:100vh}
+.header{background:var(--ml-yellow);padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.logo{display:flex;align-items:center;gap:8px;cursor:pointer}
+.logo-emoji{font-size:28px;line-height:1}
+.logo-name{font-size:22px;font-weight:900;color:var(--ml-dark);letter-spacing:-1px}
+.logo-name span{color:var(--ml-blue)}
+nav{display:flex;gap:4px;align-items:center}
+.nav-btn{background:none;border:none;font-family:inherit;font-size:14px;font-weight:700;color:var(--ml-dark);cursor:pointer;padding:7px 16px;border-radius:22px;transition:background .15s}
+.nav-btn:hover{background:rgba(0,0,0,.1)}
+.nav-btn.active{background:var(--ml-dark);color:var(--ml-yellow)}
+.nav-admin{background:var(--ml-dark);color:var(--ml-yellow);border:none;font-family:inherit;font-size:12px;font-weight:700;padding:6px 14px;border-radius:20px;cursor:pointer;margin-left:8px;transition:opacity .15s}
+.nav-admin:hover{opacity:.8}
+.page{display:none;padding:28px;max-width:1080px;margin:0 auto}
+.page.on{display:block}
+
+.hero{background:var(--ml-blue);border-radius:20px;padding:48px 52px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;position:relative}
+.hero-content{position:relative;z-index:1}
+.hero-title{font-size:36px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:10px}
+.hero-title em{color:var(--ml-yellow);font-style:normal}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.75);line-height:1.7;font-weight:400;margin-bottom:24px;max-width:440px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-yellow{background:var(--ml-yellow);color:var(--ml-dark);border:none;font-family:inherit;font-size:14px;font-weight:800;padding:12px 28px;border-radius:30px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn-yellow:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,230,0,.4)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);font-family:inherit;font-size:14px;font-weight:700;padding:12px 24px;border-radius:30px;cursor:pointer;transition:border-color .15s}
+.btn-ghost:hover{border-color:#fff}
+.hero-mic{font-size:90px;animation:float 3s ease-in-out infinite;display:block;line-height:1;position:relative;z-index:1;flex-shrink:0}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+
+.nav-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.nav-card{background:var(--ml-card);border-radius:16px;border:1px solid var(--ml-border);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.nav-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,0,0,.14)}
+.nav-card-img{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-direction:column;gap:6px}
+.nc-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .2s;display:flex;align-items:center;justify-content:center}
+.nav-card:hover .nc-overlay{background:rgba(0,0,0,.18)}
+.nc-arrow{opacity:0;color:#fff;font-size:28px;font-weight:900;transition:opacity .2s}
+.nav-card:hover .nc-arrow{opacity:1}
+.nav-card-label{padding:12px 14px}
+.nc-tag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.nc-title{font-size:14px;font-weight:800;color:var(--ml-text)}
+.nc-desc{font-size:12px;color:var(--ml-muted);font-weight:400;margin-top:2px}
+
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sec-title{font-size:20px;font-weight:900;color:var(--ml-text)}
+.sec-title em{color:var(--ml-blue);font-style:normal}
+.pill-btn{background:none;border:2px solid var(--ml-blue);color:var(--ml-blue);font-family:inherit;font-size:13px;font-weight:700;padding:5px 16px;border-radius:20px;cursor:pointer;transition:background .15s}
+.pill-btn:hover{background:var(--ml-blue-light)}
+
+.ep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-bottom:28px}
+.ep-card{background:var(--ml-card);border-radius:16px;border:1px solid var(--ml-border);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.ep-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(52,131,250,.2)}
+.ep-thumb{width:100%;aspect-ratio:16/9;background:var(--ml-blue);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ep-bg-num{font-size:72px;font-weight:900;color:rgba(255,230,0,.13);position:absolute;right:8px;bottom:-12px;line-height:1}
+.play-btn{width:56px;height:56px;background:var(--ml-yellow);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1;transition:transform .15s,box-shadow .15s}
+.play-btn svg{width:24px;height:24px;fill:var(--ml-dark);margin-left:4px}
+.ep-card:hover .play-btn{transform:scale(1.15);box-shadow:0 6px 20px rgba(255,230,0,.5)}
+.ep-info{padding:14px 16px}
+.ep-tag{background:var(--ml-blue-light);color:#1a5cbf;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;display:inline-block;margin-bottom:6px;text-transform:uppercase}
+.ep-title{font-size:15px;font-weight:800;color:var(--ml-text);margin-bottom:5px;line-height:1.3}
+.ep-desc{font-size:13px;color:var(--ml-muted);line-height:1.5;font-weight:400;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ep-meta{display:flex;gap:12px;font-size:12px;color:var(--ml-muted);font-weight:600}
+
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.news-card{background:var(--ml-card);border-radius:16px;border:1px solid var(--ml-border);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.1)}
+.news-img{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative}
+.news-badge{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase}
+.cat-event{background:var(--ml-blue);color:#fff}
+.cat-reunion{background:var(--ml-green);color:#fff}
+.cat-conf{background:var(--ml-yellow);color:var(--ml-dark)}
+.news-body{padding:14px 16px}
+.news-date{font-size:12px;color:var(--ml-muted);font-weight:600;margin-bottom:4px}
+.news-title{font-size:15px;font-weight:800;color:var(--ml-text);margin-bottom:6px;line-height:1.3}
+.news-text{font-size:13px;color:var(--ml-muted);line-height:1.5;font-weight:400;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.news-footer{padding:10px 16px 14px;border-top:1px solid var(--ml-border);display:flex;align-items:center;justify-content:space-between}
+.news-author{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ml-text)}
+.tiny-av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0}
+.like-btn{background:none;border:1px solid var(--ml-border);font-size:12px;font-weight:700;color:var(--ml-muted);padding:4px 12px;border-radius:12px;cursor:pointer;font-family:inherit;transition:all .15s}
+.like-btn:hover,.like-btn.liked{border-color:#E91E63;color:#E91E63}
+
+.banner-carousel{border-radius:18px;overflow:hidden;margin-bottom:28px;position:relative;height:180px}
+.banner-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:32px 44px;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.banner-slide.active{opacity:1;pointer-events:auto}
+.banner-eyebrow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;opacity:.85}
+.banner-title{font-size:26px;font-weight:900;line-height:1.15;margin-bottom:10px}
+.banner-cta{display:inline-block;font-family:inherit;font-size:13px;font-weight:800;padding:9px 22px;border-radius:24px;border:none;cursor:pointer;transition:transform .15s}
+.banner-cta:hover{transform:translateY(-2px)}
+.banner-art{font-size:80px;flex-shrink:0;animation:float 3s ease-in-out infinite}
+.banner-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+.banner-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:background .2s,transform .2s}
+.banner-dot.active{background:#fff;transform:scale(1.2)}
+.banner-arrows{position:absolute;top:50%;transform:translateY(-50%);width:100%;display:flex;justify-content:space-between;padding:0 12px;z-index:2;pointer-events:none}
+.banner-arr{background:rgba(255,255,255,.25);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:auto;transition:background .15s}
+.banner-arr:hover{background:rgba(255,255,255,.45)}
+
+.about-hero{background:var(--ml-blue);border-radius:20px;padding:40px 44px;margin-bottom:26px;display:flex;align-items:center;gap:28px;position:relative;overflow:hidden}
+.about-hero::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,230,0,.1)}
+.about-icon{width:80px;height:80px;background:var(--ml-yellow);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:38px;flex-shrink:0;position:relative;z-index:1}
+.about-text{position:relative;z-index:1}
+.about-title{font-size:26px;font-weight:900;color:#fff;margin-bottom:8px}
+.about-title em{color:var(--ml-yellow);font-style:normal}
+.about-desc{font-size:14px;color:rgba(255,255,255,.72);line-height:1.75;font-weight:400;max-width:580px}
+.val-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.val-card{background:var(--ml-card);border-radius:16px;border:1px solid var(--ml-border);padding:22px 18px;text-align:center;transition:transform .2s}
+.val-card:hover{transform:translateY(-3px)}
+.val-icon{font-size:36px;margin-bottom:10px}
+.val-name{font-size:15px;font-weight:800;margin-bottom:6px}
+.val-desc{font-size:13px;color:var(--ml-muted);font-weight:400;line-height:1.55}
+
+.team-cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.team-card{background:var(--ml-card);border-radius:16px;border:1px solid var(--ml-border);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.team-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,0,0,.14)}
+.team-card-img{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.team-card-img .ph-icon{font-size:48px;position:relative;z-index:1}
+.team-card-img .ph-txt{font-size:12px;font-weight:700;position:relative;z-index:1}
+.team-card-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .2s;display:flex;align-items:center;justify-content:center}
+.team-card:hover .team-card-overlay{background:rgba(0,0,0,.15)}
+.tc-arrow{opacity:0;color:#fff;font-size:26px;font-weight:900;transition:opacity .2s}
+.team-card:hover .tc-arrow{opacity:1}
+.team-card-label{padding:14px 16px}
+.tc-name{font-size:15px;font-weight:800;color:var(--ml-text);margin-bottom:4px}
+.tc-desc{font-size:12px;color:var(--ml-muted);font-weight:400;line-height:1.5}
+
+.photo-placeholder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photo-ph{aspect-ratio:1;background:var(--ml-light);border-radius:12px;border:2px dashed var(--ml-border);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:13px;color:var(--ml-muted);font-weight:700;cursor:pointer;transition:border-color .15s}
+.photo-ph:hover{border-color:var(--ml-blue)}
+
+.admin-panel{background:var(--ml-yellow-light);border:2px dashed #FFB800;border-radius:16px;padding:20px 24px;margin-bottom:24px}
+.admin-title{font-size:14px;font-weight:800;color:var(--ml-dark);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.admin-badge{background:var(--ml-yellow);color:var(--ml-dark);font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px}
+.dash-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:0}
+.dash-card{background:var(--ml-card);border-radius:14px;border:1px solid var(--ml-border);padding:20px}
+.dash-card.full{grid-column:1/-1}
+.dash-lbl{font-size:12px;font-weight:700;color:var(--ml-muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:14px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-lbl{font-size:12px;font-weight:600;width:58px;flex-shrink:0;color:var(--ml-text)}
+.bar-track{flex:1;height:20px;background:var(--ml-light);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;font-size:11px;font-weight:700;color:#fff;transition:width .7s ease}
+.bf-b{background:var(--ml-blue)}.bf-g{background:var(--ml-green)}
+.top-list{display:flex;flex-direction:column;gap:10px}
+.top-item{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--ml-light);border-radius:10px}
+.top-rank{font-size:18px;font-weight:900;color:var(--ml-blue);width:22px;flex-shrink:0}
+.top-name{flex:1;font-size:13px;font-weight:700;color:var(--ml-text)}
+.top-views{font-size:12px;font-weight:600;color:var(--ml-muted)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.scard{background:var(--ml-card);border-radius:12px;padding:14px 16px;border:1px solid var(--ml-border);display:flex;align-items:center;gap:12px}
+.scard-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.si-b{background:var(--ml-blue-light)}.si-g{background:var(--ml-green-light)}.si-y{background:var(--ml-yellow-light)}.si-d{background:#F0F0F0}
+.scard-num{font-size:20px;font-weight:900;color:var(--ml-text);line-height:1}
+.scard-lbl{font-size:11px;color:var(--ml-muted);font-weight:600;margin-top:2px}
+
+.modal-wrap{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal-wrap.open{display:flex}
+.modal{background:var(--ml-card);border-radius:20px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto}
+.team-detail-modal{background:var(--ml-card);border-radius:20px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto}
+.modal-hdr{padding:16px 22px;border-bottom:1px solid var(--ml-border);display:flex;align-items:center;justify-content:space-between}
+.modal-hdr-title{font-size:16px;font-weight:800;color:var(--ml-text)}
+.modal-x{background:none;border:none;font-size:22px;cursor:pointer;color:var(--ml-muted);line-height:1}
+.modal-body{padding:22px}
+.tdm-photo{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;border-radius:20px 20px 0 0;overflow:hidden}
+.tdm-photo .ph-icon{font-size:64px}
+.tdm-photo .ph-txt{font-size:13px;font-weight:700}
+.tdm-body{padding:24px}
+.tdm-title{font-size:22px;font-weight:900;color:var(--ml-text);margin-bottom:10px}
+.tdm-title em{color:var(--ml-blue);font-style:normal}
+.tdm-desc{font-size:14px;color:var(--ml-muted);line-height:1.75;font-weight:400;margin-bottom:18px}
+.tdm-members-label{font-size:13px;font-weight:800;color:var(--ml-dark);margin-bottom:10px}
+.tdm-members{display:flex;flex-wrap:wrap;gap:8px}
+.member-chip{background:var(--ml-blue-light);color:#1a5cbf;font-size:12px;font-weight:700;padding:5px 14px;border-radius:20px}
+.video-wrap{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin-bottom:12px;background:#000;position:relative}
+.video-wrap iframe{width:100%;height:100%;border:none;display:block}
+.video-placeholder{width:100%;aspect-ratio:16/9;background:var(--ml-dark);border-radius:14px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#fff}
+.video-placeholder-note{font-size:13px;opacity:.55;font-weight:400}
+.video-input-wrap{margin-bottom:16px;padding:14px 16px;background:var(--ml-yellow-light);border:1.5px dashed #FFB800;border-radius:10px}
+.video-input-wrap label{font-size:12px;font-weight:800;color:var(--ml-dark);display:block;margin-bottom:6px}
+.video-input-row{display:flex;gap:8px}
+.video-input{flex:1;padding:8px 12px;border:1.5px solid var(--ml-border);border-radius:8px;font-family:inherit;font-size:13px;outline:none;color:var(--ml-text)}
+.video-input:focus{border-color:var(--ml-blue)}
+.video-load-btn{background:var(--ml-blue);color:#fff;border:none;font-family:inherit;font-size:13px;font-weight:700;padding:8px 18px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.video-load-btn:hover{background:var(--ml-blue-dark)}
+.video-tip{font-size:11px;color:var(--ml-muted);margin-top:6px;font-weight:400}
+.cmt-hdr{font-size:15px;font-weight:800;margin:20px 0 14px;color:var(--ml-text)}
+.cmt-row{display:flex;gap:10px;margin-bottom:16px}
+.av-sm{width:36px;height:36px;border-radius:50%;background:var(--ml-blue);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cmt-fields{flex:1;display:flex;flex-direction:column;gap:8px}
+.cmt-fields input,.cmt-fields textarea{width:100%;padding:9px 14px;border:1.5px solid var(--ml-border);border-radius:8px;font-family:inherit;font-size:14px;outline:none;color:var(--ml-text);background:#fff;resize:vertical;transition:border-color .15s}
+.cmt-fields input:focus,.cmt-fields textarea:focus{border-color:var(--ml-blue)}
+.cmt-fields textarea{min-height:70px}
+.cmt-submit{align-self:flex-end;background:var(--ml-blue);color:#fff;border:none;font-family:inherit;font-size:14px;font-weight:700;padding:9px 24px;border-radius:22px;cursor:pointer;transition:background .15s}
+.cmt-submit:hover{background:var(--ml-blue-dark)}
+.cmt-list{display:flex;flex-direction:column;gap:14px}
+.cmt-item{display:flex;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--ml-border)}
+.cmt-item:last-child{border-bottom:none;padding-bottom:0}
+.cmt-b{flex:1}
+.cmt-author{font-size:14px;font-weight:700;color:var(--ml-text)}
+.cmt-time{font-size:12px;color:var(--ml-muted);margin-left:7px;font-weight:400}
+.cmt-text-body{font-size:14px;margin-top:4px;line-height:1.5;color:var(--ml-text);font-weight:400}
+.cmt-like{background:none;border:1px solid var(--ml-border);font-size:12px;font-weight:600;color:var(--ml-muted);padding:3px 10px;border-radius:12px;cursor:pointer;margin-top:6px;font-family:inherit;transition:all .15s}
+.cmt-like:hover{border-color:#E91E63;color:#E91E63}
+.news-modal-img{width:100%;aspect-ratio:16/9;border-radius:14px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;font-size:64px}
+.news-modal-title{font-size:20px;font-weight:900;margin-bottom:8px;color:var(--ml-text)}
+.news-modal-body-text{font-size:15px;color:var(--ml-muted);line-height:1.7;font-weight:400}
+.news-form-card{background:var(--ml-card);border-radius:16px;border:1px solid var(--ml-border);padding:22px;margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-field{display:flex;flex-direction:column;gap:5px}
+.form-field label{font-size:13px;font-weight:700;color:var(--ml-muted)}
+.form-field input,.form-field select,.form-field textarea{padding:9px 14px;border:1.5px solid var(--ml-border);border-radius:8px;font-family:inherit;font-size:14px;outline:none;color:var(--ml-text);background:#fff;transition:border-color .15s}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--ml-blue)}
+.form-field textarea{min-height:80px;resize:vertical}
+.form-footer{display:flex;justify-content:flex-end}
+.btn-publish{background:var(--ml-yellow);color:var(--ml-dark);border:none;font-family:inherit;font-size:14px;font-weight:800;padding:10px 28px;border-radius:24px;cursor:pointer}
+.lock-modal{background:var(--ml-card);border-radius:20px;padding:32px;width:100%;max-width:360px;text-align:center}
+.lock-icon{font-size:48px;margin-bottom:12px}
+.lock-title{font-size:20px;font-weight:900;margin-bottom:6px;color:var(--ml-text)}
+.lock-sub{font-size:14px;color:var(--ml-muted);font-weight:400;margin-bottom:20px}
+.lock-input{width:100%;padding:11px 16px;border:1.5px solid var(--ml-border);border-radius:10px;font-family:inherit;font-size:15px;text-align:center;outline:none;margin-bottom:12px;color:var(--ml-text)}
+.lock-input:focus{border-color:var(--ml-blue)}
+.lock-btn{background:var(--ml-yellow);color:var(--ml-dark);border:none;font-family:inherit;font-size:15px;font-weight:800;padding:11px 32px;border-radius:24px;cursor:pointer;width:100%}
+.lock-err{font-size:13px;color:#E24B4A;font-weight:600;margin-top:8px;min-height:18px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ml-green);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:700;z-index:400;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:700px){
+  .nav-cards,.team-cards-grid{grid-template-columns:repeat(2,1fr)}
+  .val-row,.dash-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .hero{flex-direction:column;text-align:center;padding:28px 24px}
+  nav .nav-btn{padding:6px 8px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo" onclick="nav('home')">
+    <span class="logo-emoji">🎙️</span>
+    <span class="logo-name">Squad<span>Comunicação</span></span>
+  </div>
+  <nav>
+    <button class="nav-btn active" onclick="nav('home')">Início</button>
+    <button class="nav-btn" onclick="nav('quem')">Quem somos</button>
+    <button class="nav-btn" onclick="nav('news')">Last News</button>
+    <button class="nav-btn" onclick="nav('podcast')">Podcase</button>
+    <button class="nav-admin" onclick="openAdminLogin()">🔒 Admin</button>
+  </nav>
+</header>
+
+<!-- HOME -->
+<div class="page on" id="p-home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-title">A voz que conecta<br>o <em>Mercado Livre</em> 📣</div>
+      <div class="hero-sub">Histórias reais, eventos incríveis e muito conteúdo criativo do squad que faz a comunicação acontecer de verdade.</div>
+      <div class="hero-btns">
+        <button class="btn-yellow" onclick="nav('news')">📰 Last News</button>
+        <button class="btn-ghost" onclick="nav('podcast')">🎙️ Ouvir Podcase</button>
+      </div>
+    </div>
+    <span class="hero-mic">🎙️</span>
+  </div>
+  <div class="nav-cards">
+    <div class="nav-card" onclick="nav('quem')">
+      <div class="nav-card-img" style="background:#EBF3FF">
+        <span style="font-size:52px;position:relative;z-index:1">👥</span>
+        <span style="font-size:12px;font-weight:700;color:#3483FA;position:relative;z-index:1">Adicionar foto</span>
+        <div class="nc-overlay"><span class="nc-arrow">→</span></div>
+      </div>
+      <div class="nav-card-label"><div class="nc-tag" style="color:#3483FA">Time</div><div class="nc-title">Time LM</div><div class="nc-desc">Conheça o squad</div></div>
+    </div>
+    <div class="nav-card" onclick="nav('news')">
+      <div class="nav-card-img" style="background:#E6F7EE">
+        <span style="font-size:52px;position:relative;z-index:1">🎉</span>
+        <span style="font-size:12px;font-weight:700;color:#00A650;position:relative;z-index:1">Adicionar foto</span>
+        <div class="nc-overlay"><span class="nc-arrow">→</span></div>
+      </div>
+      <div class="nav-card-label"><div class="nc-tag" style="color:#00A650">Eventos</div><div class="nc-title">Confraternização</div><div class="nc-desc">Veja as últimas notícias</div></div>
+    </div>
+    <div class="nav-card" onclick="nav('podcast')">
+      <div class="nav-card-img" style="background:#2968C8">
+        <span style="font-size:52px;position:relative;z-index:1">🎙️</span>
+        <span style="font-size:12px;font-weight:700;color:#FFE600;position:relative;z-index:1">Adicionar foto</span>
+        <div class="nc-overlay"><span class="nc-arrow">→</span></div>
+      </div>
+      <div class="nav-card-label"><div class="nc-tag" style="color:#2968C8">Podcast</div><div class="nc-title">Podcase</div><div class="nc-desc">Ouça os episódios</div></div>
+    </div>
+    <div class="nav-card" onclick="nav('podcast')">
+      <div class="nav-card-img" style="background:#FFFBE6">
+        <span style="font-size:52px;position:relative;z-index:1">🎮</span>
+        <span style="font-size:12px;font-weight:700;color:#CC9900;position:relative;z-index:1">Adicionar foto</span>
+        <div class="nc-overlay"><span class="nc-arrow">→</span></div>
+      </div>
+      <div class="nav-card-label"><div class="nc-tag" style="color:#CC9900">Game</div><div class="nc-title">Podgame</div><div class="nc-desc">O game do podcast</div></div>
+    </div>
+  </div>
+  <div class="sec-hdr"><div class="sec-title">🔥 Últimos <em>Episódios</em></div><button class="pill-btn" onclick="nav('podcast')">Ver todos</button></div>
+  <div class="ep-grid" id="home-eps"></div>
+  <div class="sec-hdr" style="margin-top:4px"><div class="sec-title">📰 Últimas <em>Notícias</em></div><button class="pill-btn" onclick="nav('news')">Ver todas</button></div>
+  <div class="news-grid" id="home-news"></div>
+</div>
+
+<!-- QUEM SOMOS -->
+<div class="page" id="p-quem">
+  <div class="about-hero">
+    <div class="about-icon">📡</div>
+    <div class="about-text">
+      <div class="about-title">Squad de <em>Comunicação</em> LM</div>
+      <div class="about-desc">Somos o time responsável por dar voz à cultura, às pessoas e às iniciativas do Mercado Livre. Conectamos colaboradores, contamos histórias e criamos conteúdo que inspira — com muita criatividade e energia! 🚀</div>
+    </div>
+  </div>
+  <div class="sec-hdr"><div class="sec-title">💛 Nossos <em>Valores</em></div></div>
+  <div class="val-row">
+    <div class="val-card"><div class="val-icon">🔗</div><div class="val-name">Conexão</div><div class="val-desc">Unimos pessoas e times através de histórias reais e autênticas.</div></div>
+    <div class="val-card"><div class="val-icon">🎨</div><div class="val-name">Criatividade</div><div class="val-desc">Pensamos fora da caixa para comunicar de um jeito único e memorável.</div></div>
+    <div class="val-card"><div class="val-icon">🚀</div><div class="val-name">Impacto</div><div class="val-desc">Cada peça, post e episódio tem um propósito: gerar impacto real.</div></div>
+  </div>
+  <div class="sec-hdr"><div class="sec-title">👥 Nosso <em>Time</em></div></div>
+  <div class="team-cards-grid">
+    <div class="team-card" onclick="openTeam('cx')">
+      <div class="team-card-img" style="background:#EBF3FF">
+        <span class="ph-icon">📸</span>
+        <span class="ph-txt" style="color:#3483FA">Adicionar foto</span>
+        <div class="team-card-overlay"><span class="tc-arrow">→</span></div>
+      </div>
+      <div class="team-card-label"><div class="tc-name">CX</div><div class="tc-desc">Customer Experience</div></div>
+    </div>
+    <div class="team-card" onclick="openTeam('monitoramento')">
+      <div class="team-card-img" style="background:#E6F7EE">
+        <span class="ph-icon">📸</span>
+        <span class="ph-txt" style="color:#00A650">Adicionar foto</span>
+        <div class="team-card-overlay"><span class="tc-arrow">→</span></div>
+      </div>
+      <div class="team-card-label"><div class="tc-name">Monitoramento</div><div class="tc-desc">Dados e insights em tempo real</div></div>
+    </div>
+    <div class="team-card" onclick="openTeam('clima')">
+      <div class="team-card-img" style="background:#FFFBE6">
+        <span class="ph-icon">📸</span>
+        <span class="ph-txt" style="color:#CC9900">Adicionar foto</span>
+        <div class="team-card-overlay"><span class="tc-arrow">→</span></div>
+      </div>
+      <div class="team-card-label"><div class="tc-name">Squad de Clima</div><div class="tc-desc">Bem-estar e engajamento</div></div>
+    </div>
+    <div class="team-card" onclick="openTeam('comunicacao')">
+      <div class="team-card-img" style="background:#F3EEFF">
+        <span class="ph-icon">📸</span>
+        <span class="ph-txt" style="color:#9B59B6">Adicionar foto</span>
+        <div class="team-card-overlay"><span class="tc-arrow">→</span></div>
+      </div>
+      <div class="team-card-label"><div class="tc-name">Squad de Comunicação</div><div class="tc-desc">Conteúdo e Podcase</div></div>
+    </div>
+  </div>
+  <div style="background:var(--ml-card);border-radius:16px;border:1px solid var(--ml-border);padding:22px 24px">
+    <div class="sec-title" style="margin-bottom:10px;font-size:17px">📷 Galeria de <em>Fotos</em></div>
+    <p style="font-size:14px;color:var(--ml-muted);margin-bottom:14px;font-weight:400;line-height:1.6">Adicione aqui fotos do squad!</p>
+    <div class="photo-placeholder-grid">
+      <div class="photo-ph">📸<br>Foto do squad</div>
+      <div class="photo-ph">📸<br>Foto do squad</div>
+      <div class="photo-ph">📸<br>Foto do squad</div>
+    </div>
+  </div>
+</div>
+
+<!-- LAST NEWS -->
+<div class="page" id="p-news">
+  <div class="banner-carousel" id="news-banner">
+    <div class="banner-slide active" style="background:#3483FA">
+      <div style="position:relative;z-index:1">
+        <div class="banner-eyebrow" style="color:rgba(255,255,255,.8)">Data comemorativa</div>
+        <div class="banner-title" style="color:#fff">Dia do Trabalho 🎉<br><span style="font-size:16px;font-weight:400;opacity:.85">Parabéns a todos os colaboradores!</span></div>
+        <button class="banner-cta" style="background:var(--ml-yellow);color:var(--ml-dark)">Ver notícias</button>
+      </div>
+      <span class="banner-art">🎊</span>
+    </div>
+    <div class="banner-slide" style="background:#00A650">
+      <div style="position:relative;z-index:1">
+        <div class="banner-eyebrow" style="color:rgba(255,255,255,.8)">Ação interna</div>
+        <div class="banner-title" style="color:#fff">Semana da Comunicação 📣<br><span style="font-size:16px;font-weight:400;opacity:.85">Participe dos eventos especiais!</span></div>
+        <button class="banner-cta" style="background:#fff;color:#00A650">Saiba mais</button>
+      </div>
+      <span class="banner-art">📣</span>
+    </div>
+    <div class="banner-slide" style="background:#333333">
+      <div style="position:relative;z-index:1">
+        <div class="banner-eyebrow" style="color:rgba(255,255,255,.7)">Novo episódio</div>
+        <div class="banner-title" style="color:#fff">Podcase chegou 🎙️<br><span style="font-size:16px;font-weight:400;opacity:.75">Ep. 08 — Futuro da Comunicação!</span></div>
+        <button class="banner-cta" style="background:var(--ml-yellow);color:#333" onclick="nav('podcast')">Ouvir agora</button>
+      </div>
+      <span class="banner-art">🎙️</span>
+    </div>
+    <div class="banner-slide" style="background:#9B59B6">
+      <div style="position:relative;z-index:1">
+        <div class="banner-eyebrow" style="color:rgba(255,255,255,.8)">Confraternização</div>
+        <div class="banner-title" style="color:#fff">Festa de Fim de Ano 🥂<br><span style="font-size:16px;font-weight:400;opacity:.85">Prepare-se para o maior evento do ano!</span></div>
+        <button class="banner-cta" style="background:#fff;color:#9B59B6">Ver detalhes</button>
+      </div>
+      <span class="banner-art">🥂</span>
+    </div>
+    <div class="banner-dots" id="banner-dots"></div>
+    <div class="banner-arrows">
+      <button class="banner-arr" onclick="moveBanner(-1)">&#8249;</button>
+      <button class="banner-arr" onclick="moveBanner(1)">&#8250;</button>
+    </div>
+  </div>
+  <div class="sec-hdr" style="margin-bottom:16px">
+    <div class="sec-title">📰 <em>Last News</em></div>
+    <div id="news-admin-btn" style="display:none">
+      <button class="btn-yellow" style="font-size:13px;padding:8px 18px" onclick="toggleNewsForm()">+ Nova Notícia</button>
+    </div>
+  </div>
+  <div id="news-form-wrap" style="display:none">
+    <div class="news-form-card">
+      <div class="form-row">
+        <div class="form-field"><label>Título</label><input id="nf-title" placeholder="Ex: Confraternização de fim de ano" /></div>
+        <div class="form-field"><label>Autor</label><input id="nf-author" placeholder="Seu nome" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Categoria</label>
+          <select id="nf-cat"><option value="event">Evento</option><option value="reunion">Reunião</option><option value="conf">Confraternização</option></select>
+        </div>
+        <div class="form-field"><label>Emoji</label><input id="nf-emoji" placeholder="🎉" maxlength="4" /></div>
+      </div>
+      <div class="form-field" style="margin-bottom:14px"><label>Texto</label><textarea id="nf-text" placeholder="Conta o que rolou..."></textarea></div>
+      <div class="form-footer"><button class="btn-publish" onclick="addNews()">Publicar 🚀</button></div>
+    </div>
+  </div>
+  <div class="news-grid" id="news-grid"></div>
+</div>
+
+<!-- PODCASE -->
+<div class="page" id="p-podcast">
+  <div class="sec-hdr" style="margin-bottom:16px"><div class="sec-title">🎙️ <em>Podcase</em></div></div>
+  <div id="podcast-admin-panel" style="display:none">
+    <div class="admin-panel">
+      <div class="admin-title">📊 Painel de Métricas <span class="admin-badge">Admin</span></div>
+      <div class="stats-row">
+        <div class="scard"><div class="scard-icon si-b">▶️</div><div><div class="scard-num" id="pod-views">1.4k</div><div class="scard-lbl">Views totais</div></div></div>
+        <div class="scard"><div class="scard-icon si-g">💬</div><div><div class="scard-num" id="pod-cmts">3</div><div class="scard-lbl">Comentários</div></div></div>
+        <div class="scard"><div class="scard-icon si-y">🎵</div><div><div class="scard-num">8</div><div class="scard-lbl">Episódios</div></div></div>
+        <div class="scard"><div class="scard-icon si-d">❤️</div><div><div class="scard-num">96%</div><div class="scard-lbl">Aprovação</div></div></div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card"><div class="dash-lbl">Views por episódio</div><div id="chart-views"></div></div>
+        <div class="dash-card"><div class="dash-lbl">Comentários por episódio</div><div id="chart-cmts"></div></div>
+        <div class="dash-card full"><div class="dash-lbl">Top episódios</div><div class="top-list" id="top-list"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec-hdr"><div class="sec-title">🎧 Todos os <em>Episódios</em></div></div>
+  <div class="ep-grid" id="all-eps"></div>
+</div>
+
+<!-- TEAM MODAL -->
+<div class="modal-wrap" id="team-modal" onclick="closeTeamModal(event)">
+  <div class="team-detail-modal">
+    <div class="modal-hdr"><span class="modal-hdr-title" id="tdm-hdr-title">Time</span><button class="modal-x" onclick="closeTeamModal()">✕</button></div>
+    <div class="tdm-photo" id="tdm-photo"></div>
+    <div class="tdm-body">
+      <div class="tdm-title" id="tdm-title"></div>
+      <div class="tdm-desc" id="tdm-desc"></div>
+      <div class="tdm-members-label">Membros do time</div>
+      <div class="tdm-members" id="tdm-members"></div>
+    </div>
+  </div>
+</div>
+
+<!-- EP MODAL -->
+<div class="modal-wrap" id="ep-modal" onclick="closeEpModal(event)">
+  <div class="modal">
+    <div class="modal-hdr"><span class="modal-hdr-title" id="ep-modal-title">Episódio</span><button class="modal-x" onclick="closeEpModal()">✕</button></div>
+    <div class="modal-body">
+      <div id="video-player-area"></div>
+      <div class="video-input-wrap" id="video-input-wrap">
+        <label>📁 Cole o link do Google Drive para este episódio:</label>
+        <div class="video-input-row">
+          <input class="video-input" id="video-url-input" placeholder="Ex: https://drive.google.com/file/d/ABC123/view" />
+          <button class="video-load-btn" onclick="loadDriveVideo()">▶ Carregar</button>
+        </div>
+        <div class="video-tip">⚠️ O arquivo deve estar compartilhado como "Qualquer pessoa com o link". Aceitamos links /view, /preview ou o ID direto do arquivo.</div>
+      </div>
+      <div class="cmt-hdr">💬 Comentários</div>
+      <div class="cmt-row">
+        <div class="av-sm" id="ep-av">?</div>
+        <div class="cmt-fields">
+          <input id="cmt-name" placeholder="Seu nome..." maxlength="30" />
+          <textarea id="cmt-text-input" placeholder="O que você achou deste episódio?"></textarea>
+          <button class="cmt-submit" onclick="submitCmt()">Comentar</button>
+        </div>
+      </div>
+      <div class="cmt-list" id="cmt-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- NEWS MODAL -->
+<div class="modal-wrap" id="news-modal" onclick="closeNewsModal(event)">
+  <div class="modal">
+    <div class="modal-hdr"><span class="modal-hdr-title" id="nm-title">Notícia</span><button class="modal-x" onclick="closeNewsModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="news-modal-img" id="nm-img"></div>
+      <div class="news-modal-title" id="nm-full-title"></div>
+      <div class="news-modal-body-text" id="nm-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="modal-wrap" id="admin-modal" onclick="closeAdminModal(event)">
+  <div class="lock-modal">
+    <div class="lock-icon">🔒</div>
+    <div class="lock-title">Área Administrativa</div>
+    <div class="lock-sub">Digite a senha para acessar as métricas e publicar conteúdo.</div>
+    <input class="lock-input" id="admin-pw" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')tryLogin()" />
+    <button class="lock-btn" onclick="tryLogin()">Entrar</button>
+    <div class="lock-err" id="lock-err"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Feito!</div>
+
+<script>
+const ADMIN_PASS='squad2024';
+let isAdmin=false;
+const COLORS=['#3483FA','#00A650','#E91E63','#FF6B00','#9B59B6','#2968C8','#009EE3'];
+function gc(n){let h=0;for(let c of n)h=(h*31+c.charCodeAt(0))%COLORS.length;return COLORS[h]}
+function gi(n){return n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)}
+
+const teamData={
+  cx:{title:'<em>CX</em> — Customer Experience',hdr:'CX',bg:'#EBF3FF',iconColor:'#3483FA',desc:'O time de CX é responsável por garantir que a experiência dos clientes internos e externos seja sempre incrível. Atuamos como ponte entre as áreas, coletando feedback e traduzindo necessidades em ações reais de comunicação.',members:['Adicionar membro','Adicionar membro','Adicionar membro']},
+  monitoramento:{title:'<em>Monitoramento</em>',hdr:'Monitoramento',bg:'#E6F7EE',iconColor:'#00A650',desc:'O time de Monitoramento acompanha em tempo real tudo que acontece nos canais internos. Identificamos tendências, medimos o impacto das nossas ações e geramos insights para decisões mais rápidas e certeiras.',members:['Adicionar membro','Adicionar membro','Adicionar membro']},
+  clima:{title:'<em>Squad de Clima</em>',hdr:'Squad de Clima',bg:'#FFFBE6',iconColor:'#CC9900',desc:'O Squad de Clima cuida do bem-estar e da felicidade das pessoas dentro do Mercado Livre. Organizamos ações, eventos e iniciativas que fortalecem a cultura, o engajamento e o sentimento de pertencimento de todos.',members:['Adicionar membro','Adicionar membro','Adicionar membro']},
+  comunicacao:{title:'<em>Squad de Comunicação</em>',hdr:'Squad de Comunicação',bg:'#F3EEFF',iconColor:'#9B59B6',desc:'Somos o squad que dá voz ao Mercado Livre! Produzimos conteúdo, gerenciamos o Podcase, criamos campanhas e conectamos as pessoas através de histórias autênticas e criativas. Comunicação é o nosso superpoder! 💛',members:['Adicionar membro','Adicionar membro','Adicionar membro']},
+};
+
+function openTeam(id){
+  const t=teamData[id];
+  document.getElementById('tdm-hdr-title').textContent=t.hdr;
+  document.getElementById('tdm-title').innerHTML=t.title;
+  document.getElementById('tdm-desc').textContent=t.desc;
+  const photo=document.getElementById('tdm-photo');
+  photo.style.background=t.bg;
+  photo.innerHTML=`<span class="ph-icon">📸</span><span class="ph-txt" style="color:${t.iconColor}">Adicionar foto do time</span>`;
+  document.getElementById('tdm-members').innerHTML=t.members.map(m=>`<span class="member-chip">${m}</span>`).join('');
+  document.getElementById('team-modal').classList.add('open');
+}
+function closeTeamModal(e){if(!e||e.target===document.getElementById('team-modal'))document.getElementById('team-modal').classList.remove('open');}
+
+const episodes=[
+  {id:1,title:"Ep. 01 — Apresentando o Podcase",desc:"Na estreia, o squad se apresenta e conta a proposta do podcast.",tag:"Estreia",views:320,date:"Jan 2024",vimeoId:''},
+  {id:2,title:"Ep. 02 — Cultura no ML",desc:"O que torna a cultura do Mercado Livre única e como comunicamos isso.",tag:"Cultura",views:285,date:"Fev 2024",vimeoId:''},
+  {id:3,title:"Ep. 03 — Comunicação Eficiente",desc:"Dicas e estratégias para equipes de alto desempenho.",tag:"Dicas",views:210,date:"Mar 2024",vimeoId:''},
+  {id:4,title:"Ep. 04 — Storytelling",desc:"Como contar histórias que engajam dentro de uma grande empresa.",tag:"Story",views:198,date:"Abr 2024",vimeoId:''},
+  {id:5,title:"Ep. 05 — Diversidade & Voz",desc:"Amplificando vozes diversas: comunicação mais inclusiva.",tag:"Diversidade",views:176,date:"Mai 2024",vimeoId:''},
+  {id:6,title:"Ep. 06 — Mídias Internas",desc:"O papel das redes internas na construção de comunidade forte.",tag:"Social",views:154,date:"Jun 2024",vimeoId:''},
+  {id:7,title:"Ep. 07 — Liderança",desc:"Grandes líderes são grandes comunicadores. Entenda o porquê.",tag:"Liderança",views:142,date:"Jul 2024",vimeoId:''},
+  {id:8,title:"Ep. 08 — Futuro da Comunicação",desc:"IA, tendências e o que vem por aí para os comunicadores.",tag:"Tendências",views:130,date:"Ago 2024",vimeoId:''},
+];
+const allCmts={};
+episodes.forEach(ep=>{allCmts[ep.id]=[]});
+allCmts[1]=[{name:"Ana Lima",text:"Adorei o primeiro episódio! Muito bem produzido.",time:"2 dias atrás",likes:4},{name:"Carlos M.",text:"Que ótima iniciativa! Aguardando mais episódios.",time:"1 dia atrás",likes:2}];
+allCmts[2]=[{name:"Fernanda S.",text:"Excelente papo sobre cultura! 100% identificada.",time:"3h atrás",likes:1}];
+
+let newsItems=[
+  {id:1,title:"Confraternização de Fim de Ano 2023",author:"Squad Comunicação",cat:"conf",emoji:"🎉",date:"Dez 2023",text:"Foi uma noite incrível! O time de comunicação do ML se reuniu para celebrar as conquistas do ano."},
+  {id:2,title:"Reunião Trimestral Q1 2024",author:"Squad Comunicação",cat:"reunion",emoji:"📋",date:"Mar 2024",text:"Revisamos os resultados do trimestre, alinhamos a estratégia de comunicação para Q2 e celebramos as conquistas do squad."},
+  {id:3,title:"Evento: Semana da Comunicação",author:"Squad Comunicação",cat:"event",emoji:"🏆",date:"Mai 2024",text:"Participamos da Semana de Comunicação Interna do ML com palestra sobre o impacto das nossas ações no engajamento."},
+  {id:4,title:"Workshop de Criatividade",author:"Squad Comunicação",cat:"event",emoji:"🎨",date:"Jun 2024",text:"Workshop interno focado em técnicas criativas para comunicação corporativa. Reuniu pessoas de diferentes áreas."},
+];
+let newsId=5;
+let currentEpId=null;
+
+let bannerIdx=0;
+const bannerSlides=document.querySelectorAll('.banner-slide');
+const dotsEl=document.getElementById('banner-dots');
+bannerSlides.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='banner-dot'+(i===0?' active':'');
+  d.onclick=()=>goBanner(i);dotsEl.appendChild(d);
+});
+function goBanner(i){
+  bannerSlides[bannerIdx].classList.remove('active');dotsEl.children[bannerIdx].classList.remove('active');
+  bannerIdx=(i+bannerSlides.length)%bannerSlides.length;
+  bannerSlides[bannerIdx].classList.add('active');dotsEl.children[bannerIdx].classList.add('active');
+}
+function moveBanner(dir){goBanner(bannerIdx+dir);}
+setInterval(()=>moveBanner(1),4000);
+
+function nav(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));
+  document.getElementById('p-'+p).classList.add('on');
+  const map={home:0,quem:1,news:2,podcast:3};
+  document.querySelectorAll('.nav-btn')[map[p]].classList.add('active');
+  window.scrollTo(0,0);
+}
+function epCard(ep){
+  const d=document.createElement('div');d.className='ep-card';
+  d.innerHTML=`<div class="ep-thumb"><span class="ep-bg-num">${String(ep.id).padStart(2,'0')}</span><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div><div class="ep-info"><span class="ep-tag">${ep.tag}</span><div class="ep-title">${ep.title}</div><div class="ep-desc">${ep.desc}</div><div class="ep-meta"><span>👁 ${ep.views}</span><span>💬 ${allCmts[ep.id].length}</span><span>📅 ${ep.date}</span></div></div>`;
+  d.onclick=()=>openEp(ep.id);return d;
+}
+function newsCard(item){
+  const catMap={event:{cls:'cat-event',lbl:'Evento'},reunion:{cls:'cat-reunion',lbl:'Reunião'},conf:{cls:'cat-conf',lbl:'Confraternização'}};
+  const bgMap={event:'#EBF3FF',reunion:'#E6F7EE',conf:'#FFFBE6'};
+  const c=catMap[item.cat];
+  const d=document.createElement('div');d.className='news-card';
+  d.innerHTML=`<div class="news-img" style="background:${bgMap[item.cat]}"><span class="news-badge ${c.cls}">${c.lbl}</span><span style="font-size:54px">${item.emoji}</span></div><div class="news-body"><div class="news-date">${item.date}</div><div class="news-title">${item.title}</div><div class="news-text">${item.text}</div></div><div class="news-footer"><div class="news-author"><div class="tiny-av" style="background:${gc(item.author)}">${gi(item.author)}</div>${item.author}</div><button class="like-btn" onclick="event.stopPropagation();likeNews(this)">❤️ 0</button></div>`;
+  d.onclick=()=>openNews(item);return d;
+}
+function renderAll(){
+  ['home-eps','all-eps'].forEach(id=>{
+    const el=document.getElementById(id);el.innerHTML='';
+    (id==='home-eps'?episodes.slice(0,3):episodes).forEach(ep=>el.appendChild(epCard(ep)));
+  });
+  ['home-news','news-grid'].forEach(id=>{
+    const el=document.getElementById(id);el.innerHTML='';
+    (id==='home-news'?newsItems.slice(0,3):newsItems).forEach(n=>el.appendChild(newsCard(n)));
+  });
+  renderInsights();updateStats();
+}
+function renderInsights(){
+  const sorted=[...episodes].sort((a,b)=>b.views-a.views);
+  const maxV=sorted[0].views;const maxC=Math.max(...episodes.map(ep=>allCmts[ep.id].length),1);
+  const vc=document.getElementById('chart-views');vc.innerHTML='';
+  sorted.slice(0,6).forEach(ep=>{const p=Math.round(ep.views/maxV*100);vc.innerHTML+=`<div class="bar-row"><div class="bar-lbl">Ep.${String(ep.id).padStart(2,'0')}</div><div class="bar-track"><div class="bar-fill bf-b" style="width:${p}%">${ep.views}</div></div></div>`;});
+  const cc=document.getElementById('chart-cmts');cc.innerHTML='';
+  episodes.forEach(ep=>{const cnt=allCmts[ep.id].length;const p=Math.max(Math.round(cnt/maxC*100),4);cc.innerHTML+=`<div class="bar-row"><div class="bar-lbl">Ep.${String(ep.id).padStart(2,'0')}</div><div class="bar-track"><div class="bar-fill bf-g" style="width:${p}%">${cnt}</div></div></div>`;});
+  const tl=document.getElementById('top-list');tl.innerHTML='';
+  sorted.slice(0,5).forEach((ep,i)=>{tl.innerHTML+=`<div class="top-item"><div class="top-rank">${i+1}</div><div class="top-name">${ep.title}</div><div class="top-views">👁 ${ep.views}</div></div>`;});
+}
+function updateStats(){
+  const total=Object.values(allCmts).reduce((s,a)=>s+a.length,0);
+  document.getElementById('pod-cmts').textContent=total;
+  const tv=episodes.reduce((s,ep)=>s+ep.views,0);
+  document.getElementById('pod-views').textContent=tv>=1000?(tv/1000).toFixed(1)+'k':tv;
+}
+function extractDriveId(input){
+  if(!input)return '';
+  // match /file/d/ID/
+  let m=input.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if(m)return m[1];
+  // match id= param
+  m=input.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if(m)return m[1];
+  // raw ID (no slashes or dots)
+  if(/^[a-zA-Z0-9_-]{20,}$/.test(input.trim()))return input.trim();
+  return '';
+}
+function renderDrivePlayer(ep){
+  const area=document.getElementById('video-player-area');
+  const inp=document.getElementById('video-url-input');
+  if(ep.vimeoId){
+    area.innerHTML=`<div class="video-wrap"><iframe src="https://drive.google.com/file/d/${ep.vimeoId}/preview" allow="autoplay" allowfullscreen></iframe></div>`;
+    inp.value='https://drive.google.com/file/d/'+ep.vimeoId+'/view';
+  } else {
+    area.innerHTML=`<div class="video-placeholder"><span style="font-size:52px">🎙️</span><span class="video-placeholder-note">Nenhum vídeo adicionado ainda</span><span style="font-size:12px;opacity:.4;font-weight:400">Cole o link do Google Drive abaixo</span></div>`;
+    inp.value='';
+  }
+}
+function loadDriveVideo(){
+  const ep=episodes.find(e=>e.id===currentEpId);
+  const raw=document.getElementById('video-url-input').value.trim();
+  const fid=extractDriveId(raw);
+  if(!fid){alert('Link inválido. Use um link do tipo:\nhttps://drive.google.com/file/d/ID/view');return;}
+  ep.vimeoId=fid;
+  renderDrivePlayer(ep);
+  renderAll();
+  toast('Vídeo carregado! 🎬');
+}
+function openEp(id){
+  currentEpId=id;const ep=episodes.find(e=>e.id===id);
+  document.getElementById('ep-modal-title').textContent=ep.title;
+  renderDrivePlayer(ep);
+  renderCmts();document.getElementById('ep-modal').classList.add('open');
+  ep.views++;renderInsights();updateStats();renderAll();
+}
+function closeEpModal(e){if(!e||e.target===document.getElementById('ep-modal')){document.getElementById('ep-modal').classList.remove('open');document.getElementById('video-player-area').innerHTML='';currentEpId=null;}}
+function renderCmts(){
+  const list=document.getElementById('cmt-list');list.innerHTML='';
+  const cmts=allCmts[currentEpId]||[];
+  if(!cmts.length){list.innerHTML='<p style="font-size:14px;color:var(--ml-muted);text-align:center;padding:16px 0;font-weight:400">Seja o primeiro a comentar! 👇</p>';return}
+  cmts.forEach(c=>{const d=document.createElement('div');d.className='cmt-item';d.innerHTML=`<div class="av-sm" style="background:${gc(c.name)}">${gi(c.name)}</div><div class="cmt-b"><span class="cmt-author">${c.name}</span><span class="cmt-time">${c.time}</span><div class="cmt-text-body">${c.text}</div><button class="cmt-like" onclick="likeCmt(this,${c.likes})">❤️ ${c.likes}</button></div>`;list.appendChild(d);});
+}
+function submitCmt(){
+  const name=document.getElementById('cmt-name').value.trim();const text=document.getElementById('cmt-text-input').value.trim();
+  if(!name||!text)return;
+  const av=document.getElementById('ep-av');av.textContent=gi(name);av.style.background=gc(name);
+  allCmts[currentEpId].push({name,text,time:'Agora mesmo',likes:0});
+  document.getElementById('cmt-name').value='';document.getElementById('cmt-text-input').value='';
+  renderCmts();updateStats();renderInsights();toast('Comentário publicado! 💬');
+}
+function likeCmt(btn,cur){btn.textContent='❤️ '+(cur+1);btn.onclick=null;btn.style.color='#E91E63';btn.style.borderColor='#E91E63';}
+function likeNews(btn){const cur=parseInt(btn.textContent.replace(/[^\d]/g,''))||0;btn.textContent='❤️ '+(cur+1);btn.onclick=null;btn.classList.add('liked');}
+function openNews(item){
+  const catMap={event:'Evento',reunion:'Reunião',conf:'Confraternização'};const bgMap={event:'#EBF3FF',reunion:'#E6F7EE',conf:'#FFFBE6'};
+  document.getElementById('nm-title').textContent=catMap[item.cat]+' · '+item.date;
+  document.getElementById('nm-full-title').textContent=item.title;document.getElementById('nm-body').textContent=item.text;
+  const img=document.getElementById('nm-img');img.style.background=bgMap[item.cat];img.textContent=item.emoji;
+  document.getElementById('news-modal').classList.add('open');
+}
+function closeNewsModal(e){if(!e||e.target===document.getElementById('news-modal'))document.getElementById('news-modal').classList.remove('open');}
+function openAdminLogin(){document.getElementById('admin-pw').value='';document.getElementById('lock-err').textContent='';document.getElementById('admin-modal').classList.add('open');setTimeout(()=>document.getElementById('admin-pw').focus(),100);}
+function closeAdminModal(e){if(!e||e.target===document.getElementById('admin-modal'))document.getElementById('admin-modal').classList.remove('open');}
+function tryLogin(){
+  const pw=document.getElementById('admin-pw').value;
+  if(pw===ADMIN_PASS){isAdmin=true;document.getElementById('admin-modal').classList.remove('open');document.getElementById('podcast-admin-panel').style.display='block';document.getElementById('news-admin-btn').style.display='block';document.querySelector('.nav-admin').textContent='🔓 Admin';toast('Bem-vindo, admin! 🎉');}
+  else{document.getElementById('lock-err').textContent='Senha incorreta. Tente novamente.';document.getElementById('admin-pw').value='';}
+}
+function toggleNewsForm(){const f=document.getElementById('news-form-wrap');f.style.display=f.style.display==='none'?'block':'none';}
+function addNews(){
+  const title=document.getElementById('nf-title').value.trim();const author=document.getElementById('nf-author').value.trim();
+  const cat=document.getElementById('nf-cat').value;const emoji=document.getElementById('nf-emoji').value||'📌';const text=document.getElementById('nf-text').value.trim();
+  if(!title||!author||!text)return;
+  const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];const now=new Date();
+  newsItems.unshift({id:newsId++,title,author,cat,emoji,date:months[now.getMonth()]+' '+now.getFullYear(),text});
+  document.getElementById('nf-title').value='';document.getElementById('nf-author').value='';document.getElementById('nf-emoji').value='';document.getElementById('nf-text').value='';
+  document.getElementById('news-form-wrap').style.display='none';renderAll();toast('Notícia publicada! 🚀');
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+renderAll();
+</script>
+</body>
+</html>
